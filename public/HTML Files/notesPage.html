@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <title>Better Minds Notes Page</title>
     <link rel="stylesheet" href="../External CSS Files/homepage-EXCSS.css" />
+    <link rel="stylesheet" href="../External CSS Files/notesPage-EXCSS.css" />
+    <script src="../External JS Files/notesPage-EXJS.js" defer></script>
   </head>
   <body>
     <!-- Navigation Bar -->
@@ -235,6 +237,181 @@
       </div>
     </nav>
 
-    <div class="content-area" id="main-content-area"></div>
+    <!--Page Sub header-->
+    <header>
+      <div class="notes-page-header">
+        <div class="notes-header-title">
+          <h1 id="page-title">Notes</h1>
+        </div>
+        <div class="notes-header-button">
+          <button class="header-button" onclick="userSignIn()">Sign In</button>
+          <button class="header-button" onclick="openNoteDialog()">
+            + Add Note
+          </button>
+        </div>
+      </div>
+
+      <!--Sign in Dialog-->
+      <dialog id="sign in-dialog" class="account-dialog">
+        <div class="sign-in-inner-container">
+          <div class="dialog-content">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="dialogTitle">Sign In</h2>
+            </div>
+          </div>
+
+          <form id="signInForm">
+            <div class="form-group">
+              <label for="sign-in-email" class="form-label">Email</label>
+              <input
+                type="text"
+                id="sign-in-email"
+                class="form-input"
+                placeholder="Enter account email..."
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="sign-in-password" class="form-label">Password</label>
+              <input
+                id="sign-in-password"
+                class="form-input"
+                placeholder="Enter account password..."
+                required
+              ></input>
+            </div>
+            <div class="dialog-actions">
+              <button
+                type="button"
+                class="dialog-button-left"
+                onclick="createAccountDialog()"
+              >
+                Create Account
+              </button>
+              <button type="button" class="dialog-button-right" onclick="signIn()">
+                Sign In
+              </button>
+            </div>
+          </form>
+
+      <!--Create Account Dialog-->
+      <dialog open id="account-dialog" class="account-dialog">
+        <div class="create-account-inner-container">
+          <div class="dialog-content">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="dialogTitle">Create Account</h2>
+            </div>
+          </div>
+
+          <form id="createAccountForm">
+            <div class="form-group">
+              <label for="user-first-name" class="form-label">First Name</label>
+              <input
+                type="text"
+                id="user-first-name"
+                class="form-input"
+                placeholder="Enter First Name..."
+                required
+              />
+            </div>
+
+            <form id="createAccountForm">
+            <div class="form-group">
+              <label for="user-last-name" class="form-label">Last Name</label>
+              <input
+                type="text"
+                id="user-last-name"
+                class="form-input"
+                placeholder="Enter Last Name..."
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="account-email" class="form-label">Email</label>
+              <input
+                type="text"
+                id="account-email"
+                class="form-input"
+                placeholder="Enter account email..."
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="account-password" class="form-label">Password</label>
+              <input
+                id="account-password"
+                class="form-input"
+                placeholder="Enter account password..."
+                required
+              ></input>
+            </div>
+            <div class="dialog-actions">
+              <button
+                type="button"
+                class="dialog-button-left"
+                onclick="createAccount()"
+              >
+                Create Account
+              </button>
+
+            </div>
+          </form>
+
+        </div>
+      </dialog>
+    </header>
+    <!--Main Content Area-->
+    <main id="notesContainer" class="main-container-area">
+      <div class="content-area" id="notes-grid"></div>
+    </main>
+
+    <dialog>
+      <div class="dialog-inner-container">
+        <div class="dialog-content">
+          <div class="dialog-header">
+            <h2 class="dialog-title" id="dialogTitle">Add New Note</h2>
+            <button class="close-button" onclick="closeNoteDialog()">x</button>
+          </div>
+        </div>
+
+        <form id="noteForm">
+          <div class="form-group">
+            <label for="noteTitle" class="form-label">Title</label>
+            <input
+              type="text"
+              id="noteTitle"
+              class="form-input"
+              placeholder="Enter note title..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="noteContent" class="form-label">Content</label>
+            <textarea
+              id="noteContent"
+              class="form-textarea"
+              placeholder="Write your note here..."
+              required
+            ></textarea>
+          </div>
+          <div class="dialog-actions">
+            <button
+              type="button"
+              class="dialog-button-right"
+              onclick="closeNoteDialog()"
+            >
+              Cancel
+            </button>
+            <button type="button" class="dialog-button-right" onclick="saveButton()">
+              Save Note
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
   </body>
 </html>
